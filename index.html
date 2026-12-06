@@ -618,9 +618,10 @@ details.faq .fbody b{color:var(--plum);font-weight:400}
   }
   function won(n){ return comma(n) + "원"; }
   function manwon(n){
-    var m = Math.round(n / 10000);
-    if(m >= 10000) return comma(Math.floor(n/10000)) + "만원";
-    return comma(m) + "만원";
+    n = Math.round(n || 0);
+    if(n < 10000) return comma(n) + "원";
+    if(n >= 100000000) return comma(Math.floor(n/100000000)) + "억 " + (Math.round((n%100000000)/10000) ? comma(Math.round((n%100000000)/10000)) + "만원" : "원");
+    return comma(Math.floor(n/10000)) + "만원";
   }
   function pct(a, b){ if(!b) return 0; return Math.max(0, Math.min(100, a / b * 100)); }
   function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
@@ -767,7 +768,7 @@ details.faq .fbody b{color:var(--plum);font-weight:400}
     var basePart = Math.min(r.dedBase, r.baseLimit);
     if(r.ded === 0){
       $("dedSub").innerHTML = r.gap > 0
-        ? "아직 문턱 전이라 공제가 0원이에요. 12월에 <b>" + won(r.gap) + "</b>만 더 쓰면 시작돼요."
+        ? "아직 문턱 전이라 공제가 0원이에요. 12월에 <b>" + manwon(r.gap) + "</b>만 더 쓰면 시작돼요."
         : "공제액을 계산하고 있어요.";
     } else {
       $("dedSub").innerHTML = "문턱 넘은 <b>" + manwon(r.over) + "</b>에 결제수단별 공제율을 적용한 금액이에요.";
@@ -811,7 +812,7 @@ details.faq .fbody b{color:var(--plum);font-weight:400}
       items.push({ cls: "p1", ic: "🚦", h: "문턱까지 " + manwon(r.gap) + " 남았어요",
         t: "총급여의 25%(" + manwon(r.thresh) + ")를 넘겨야 공제가 시작돼요. 지금은 <span class=\"won\">" + manwon(r.total) + "</span> 써서 조금 모자라요." });
       items.push({ cls: "p2", ic: "💳", h: "12월은 신용카드로 문턱부터",
-        t: "문턱까지 쓰는 돈은 공제율 <b>0%</b>예요. 체크카드를 아껴두고 <b>신용카드로 " + won(r.gap) + "</b>을 먼저 채우면, 넘는 순간부터 체크 사용분 30%가 온전히 인정돼요." });
+        t: "문턱까지 쓰는 돈은 공제율 <b>0%</b>예요. 체크카드를 아껴두고 <b>신용카드로 " + manwon(r.gap) + "</b>을 먼저 채우면, 넘는 순간부터 체크 사용분 30%가 온전히 인정돼요." });
       items.push({ cls: "", ic: "🧾", h: "문턱 넘은 뒤엔 체크·현금영수증",
         t: "같은 10만원이면 신용 1만 5천원 vs 체크 3만원. 문턱을 넘긴 다음 결제부터 체크로 바꾸는 게 이득이에요." });
     } else {
